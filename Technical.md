@@ -18,12 +18,28 @@ The basic process of loading data from a [CSV](https://en.wikipedia.org/wiki/Com
 
 ## Contents
 
-The first step to do is to import the project data. Often, we will work with data in several formats and run into solutions at the very start of our workflow. In this section, we will see how we can use the `read_csv()` function from the [Pandas](https://pandas.pydata.org) library to deal with common issues when importing data and see why loading [CSV](https://en.wikipedia.org/wiki/Comma-separated_values) files, specifically with [Pandas](https://pandas.pydata.org), has become standard practice for working across our project.
+The first step to do this is to import the project data. Often, we will work with data in several formats and run into solutions at the very start of our workflow. In this section, we will see how we can use the `read_csv()` function from the [Pandas](https://pandas.pydata.org) library to deal with common issues when importing data and see why loading [CSV](https://en.wikipedia.org/wiki/Comma-separated_values) files, specifically with [Pandas](https://pandas.pydata.org), has become standard practice for working across our project.
 
 ### Reader
 
 We are now ready to import the [CSV](https://en.wikipedia.org/wiki/Comma-separated_values) file into [Python](https://www.python.org/) using `read_csv()` from the [Pandas](https://pandas.pydata.org) library. The following example shows a particular use case of a possible solution.
 
+###### Example
+
+```Python
+import pandas as pd
+df = pd.read_csv('dataset-uta4-rates/dataset/main_sheet.csv')
+print(df.head(5))
+```
+
 ### Writer
 
 Now, if we want to export [Pandas](https://pandas.pydata.org) `DataFrame` to a [CSV](https://en.wikipedia.org/wiki/Comma-separated_values) file we can use the `to_csv` function. When storing a `DataFrame` object into a [CSV](https://en.wikipedia.org/wiki/Comma-separated_values) file using the `to_csv` method, we probably won't be needing to store the preceding indices (see [next section](#objects-)) of each row of the `DataFrame` object. Therefore, we can avoid that by passing a `False` boolean value to `index` parameter. What makes it easier.
+
+###### Example
+
+```Python
+import pandas as pd
+...
+df.to_csv('dataset-uta4-rates/dataset/main_sheet_copy.csv')
+```
